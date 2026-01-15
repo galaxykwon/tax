@@ -27,7 +27,7 @@
     <div class="max-w-md mx-auto min-h-screen pb-20">
         <!-- App Bar -->
         <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 px-5 py-4 flex items-center justify-between">
-            <h1 class="text-xl font-bold text-slate-900 tracking-tight">연말정 <span class="text-blue-600">Pro</span></h1>
+            <h1 class="text-xl font-bold text-slate-900 tracking-tight">연말정산 <span class="text-blue-600">Pro</span></h1>
             <button onclick="resetAll()" class="text-slate-400 hover:text-rose-500 transition-colors">
                 <i class="fa-solid fa-rotate-right"></i>
             </button>
@@ -62,6 +62,7 @@
                                 <span class="text-slate-300 font-bold">₩</span>
                                 <input type="number" id="prepaidTax" value="3000000" class="w-full text-xl font-bold focus:outline-none text-blue-600" oninput="calculate()">
                             </div>
+                            <p class="text-[10px] text-slate-400 text-right">※ 지방소득세 제외 (국세 기준)</p>
                         </div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1">
                             <label class="text-xs font-bold text-slate-400 uppercase">부양가족 수 (본인 포함)</label>
@@ -81,13 +82,12 @@
             <div id="content-savings" class="tab-content hidden animate-in fade-in duration-300">
                 <div class="space-y-5">
                     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span> 4대보험 및 주택
+                        <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span> 4대보험 및 주택 (소득공제)
                     </h3>
                     <div class="space-y-4">
                         <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-[11px] text-emerald-800 leading-snug">
-                            <i class="fa-solid fa-info-circle mr-1"></i> 국민연금 등 4대 보험료는 입력하지 않으면 자동(표준요율) 계산됩니다.
+                            <i class="fa-solid fa-info-circle mr-1"></i> 국민연금 등 보험료를 모르면 비워두세요. 자동(표준요율) 계산됩니다.
                         </div>
-                        <!-- National Pension Added -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200">
                             <label class="text-xs font-bold text-slate-400 mb-2 block">국민연금 (전액 공제)</label>
                             <input type="number" id="nationalPension" placeholder="자동계산 (4.5%)" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
@@ -113,10 +113,10 @@
             <div id="content-expenses" class="tab-content hidden animate-in fade-in duration-300">
                 <div class="space-y-5">
                     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span class="w-1.5 h-6 bg-rose-500 rounded-full"></span> 지출 및 연금
+                        <span class="w-1.5 h-6 bg-rose-500 rounded-full"></span> 지출 및 세액공제
                     </h3>
                     <div class="grid grid-cols-2 gap-4">
-                        <!-- Pension Savings (Personal) Added -->
+                        <!-- Pension Savings -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2">
                             <label class="text-xs font-bold text-slate-400 mb-2 block text-rose-500">개인연금저축 / IRP 납입액</label>
                             <input type="number" id="pensionSavings" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
@@ -133,24 +133,34 @@
                             <input type="number" id="checkCard" value="5000000" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
                         </div>
                         
-                        <!-- Protection Insurance Added -->
+                        <!-- Protection Insurance -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2 md:col-span-1">
                             <label class="text-xs font-bold text-slate-400 mb-2 block">보장성 보험료</label>
                             <input type="number" id="protectionIns" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
-                            <p class="text-[10px] text-slate-400 mt-1">연 100만원 한도 (12% 세액공제)</p>
+                            <p class="text-[10px] text-slate-400 mt-1">연 100만원 한도</p>
                         </div>
                         
+                        <!-- Donation -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2 md:col-span-1">
-                            <label class="text-xs font-bold text-slate-400 mb-2 block">의료비 / 교육비</label>
-                            <input type="number" id="medical" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
-                        </div>
-
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200">
                             <label class="text-xs font-bold text-slate-400 mb-2 block">정치/고향사랑 기부</label>
                             <input type="number" id="specialDon" value="100000" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
+                            <p class="text-[10px] text-slate-400 mt-1">10만원까지 전액공제</p>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200">
-                            <label class="text-xs font-bold text-slate-400 mb-2 block">일반 기부금</label>
+
+                        <!-- Split Medical & Education (Corrected) -->
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2 md:col-span-1">
+                            <label class="text-xs font-bold text-slate-400 mb-2 block">의료비</label>
+                            <input type="number" id="medical" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
+                            <p class="text-[10px] text-slate-400 mt-1">총급여 3% 초과분</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2 md:col-span-1">
+                            <label class="text-xs font-bold text-slate-400 mb-2 block">교육비</label>
+                            <input type="number" id="education" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
+                            <p class="text-[10px] text-slate-400 mt-1">본인/자녀 (15%)</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 col-span-2">
+                            <label class="text-xs font-bold text-slate-400 mb-2 block">기타 일반 기부금</label>
                             <input type="number" id="generalDon" value="0" class="w-full text-lg font-semibold focus:outline-none" oninput="calculate()">
                         </div>
                     </div>
@@ -159,8 +169,8 @@
 
             <div class="text-center pt-8 border-t border-slate-200 space-y-2">
                 <p class="text-[10px] text-slate-400 leading-relaxed">
-                    본 계산기는 2025년 세법 개정안 및 최신 요율을 바탕으로 제작된 모의 계산기입니다.<br>
-                    <strong>실제 국세청 정산 결과는 개개인의 상세 항목에 따라 차이가 날 수 있습니다.</strong>
+                    본 계산기는 2025년 귀속분 세법을 반영한 모의 계산기입니다.<br>
+                    <strong>실제 결과는 개인별 상세 요건에 따라 달라질 수 있습니다.</strong>
                 </p>
                 <div class="flex justify-center gap-3 grayscale opacity-30">
                     <i class="fa-brands fa-github"></i>
@@ -175,7 +185,7 @@
                 <div class="flex justify-between items-end mb-4">
                     <div class="space-y-0.5">
                         <span id="res-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase text-white bg-blue-500">Refund</span>
-                        <h4 class="text-slate-400 text-xs font-bold">예상 환급/납부액</h4>
+                        <h4 class="text-slate-400 text-xs font-bold">예상 환급/납부액 (국세 기준)</h4>
                         <div id="final-amount" class="text-2xl font-black text-slate-900">₩ 0</div>
                     </div>
                     <button onclick="toggleDetails()" class="bg-slate-900 text-white p-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
@@ -232,18 +242,15 @@
             const grossSalary = Number(document.getElementById('grossSalary').value) || 0;
             const prepaidTax = Number(document.getElementById('prepaidTax').value) || 0;
             
-            // 1. Social Insurance (2025 Rates)
-            // National Pension: 4.5% (approx)
+            // 1. Social Insurance (Income Deduction)
             let natPen = Number(document.getElementById('nationalPension').value);
-            if (!natPen) natPen = grossSalary * 0.045;
+            if (!natPen) natPen = grossSalary * 0.045; // 4.5%
 
-            // Health: 3.545%, LongTerm: Health * 12.95%
             let health = Number(document.getElementById('healthIns').value);
-            if (!health) health = grossSalary * 0.03545 + (grossSalary * 0.03545 * 0.1295);
+            if (!health) health = grossSalary * 0.03545 + (grossSalary * 0.03545 * 0.1295); // Health + LongTerm
             
-            // Employment: 0.9%
             let emp = Number(document.getElementById('empIns').value);
-            if (!emp) emp = grossSalary * 0.009;
+            if (!emp) emp = grossSalary * 0.009; // 0.9%
 
             const totalSocialIns = natPen + health + emp;
 
@@ -258,13 +265,15 @@
             const personalDed = dependentsCount * 1500000;
             const housingDed = Math.min(3000000, Number(document.getElementById('housingSavings').value) || 0) * 0.4;
             
-            // --- Card Deduction ---
+            // --- Card Deduction (Income Deduction) ---
             const creditCard = Number(document.getElementById('creditCard').value) || 0;
             const checkCard = Number(document.getElementById('checkCard').value) || 0;
             const threshold = grossSalary * 0.25;
             
             let remainingThreshold = threshold;
             let deductibleCredit = 0;
+            
+            // Logic: Threshold consumes Credit Card (15%) first
             if (creditCard > remainingThreshold) {
                 deductibleCredit = creditCard - remainingThreshold;
                 remainingThreshold = 0;
@@ -273,6 +282,7 @@
                 deductibleCredit = 0;
             }
 
+            // Then consumes Check Card (30%)
             let deductibleCheck = 0;
             if (checkCard > remainingThreshold) {
                 deductibleCheck = checkCard - remainingThreshold;
@@ -282,11 +292,11 @@
             }
 
             let cardDed = (deductibleCredit * 0.15) + (deductibleCheck * 0.30);
-            cardDed = Math.min(3000000, cardDed);
+            cardDed = Math.min(3000000, cardDed); // Simplified Limit
 
             const taxableIncome = Math.max(0, grossSalary - incomeDed - personalDed - totalSocialIns - housingDed - cardDed);
 
-            // 3. Tax Brackets (2025)
+            // 3. Tax Brackets (Calculated Tax)
             let calcTax = 0;
             if (taxableIncome <= 14000000) calcTax = taxableIncome * 0.06;
             else if (taxableIncome <= 50000000) calcTax = (taxableIncome * 0.15) - 1260000;
@@ -296,27 +306,40 @@
             else calcTax = (taxableIncome * 0.40) - 25940000;
 
             // 4. Tax Credits
-            let standardTaxCredit = Math.min(660000, calcTax * 0.55);
+            // Earned Income Tax Credit (Updated: 55% / 30% Logic)
+            let standardTaxCredit = 0;
+            if (calcTax <= 1300000) {
+                standardTaxCredit = calcTax * 0.55;
+            } else {
+                standardTaxCredit = 715000 + (calcTax - 1300000) * 0.30;
+            }
+            // Limit check (Simplified cap)
+            standardTaxCredit = Math.min(660000, standardTaxCredit);
             
-            // Donation
+            // Donation (Tax Credit)
+            // Political/Hometown: 100k -> 90909 National Tax Credit (100/110)
             const specDon = Number(document.getElementById('specialDon').value) || 0;
             const specDonCredit = Math.min(100000, specDon) * (100/110) + Math.max(0, specDon - 100000) * 0.15;
             const genDonCredit = (Number(document.getElementById('generalDon').value) || 0) * 0.15;
             
-            // Medical
+            // Medical (Tax Credit) - Threshold 3%
             const medical = Number(document.getElementById('medical').value) || 0;
             const medicalCredit = Math.max(0, medical - (grossSalary * 0.03)) * 0.15;
 
-            // Protection Insurance (New)
+            // Education (Tax Credit) - No Threshold
+            const education = Number(document.getElementById('education').value) || 0;
+            const educationCredit = education * 0.15;
+
+            // Protection Insurance (Tax Credit)
             const protIns = Number(document.getElementById('protectionIns').value) || 0;
             const protCredit = Math.min(1000000, protIns) * 0.12;
 
-            // Pension Savings (New)
+            // Pension Savings (Tax Credit)
             const pensionSav = Number(document.getElementById('pensionSavings').value) || 0;
             const pensionRate = grossSalary <= 55000000 ? 0.15 : 0.12;
             const pensionCredit = Math.min(9000000, pensionSav) * pensionRate;
 
-            const totalCredits = standardTaxCredit + specDonCredit + genDonCredit + medicalCredit + protCredit + pensionCredit;
+            const totalCredits = standardTaxCredit + specDonCredit + genDonCredit + medicalCredit + educationCredit + protCredit + pensionCredit;
             const finalTax = Math.max(0, calcTax - totalCredits);
             const refund = prepaidTax - finalTax;
 
@@ -344,8 +367,8 @@
                 { l: "주택/카드 공제", v: -(housingDed + cardDed) },
                 { l: "과세표준", v: taxableIncome, b: true },
                 { l: "산출세액", v: calcTax },
-                { l: "보장성보험/의료비", v: -(protCredit + medicalCredit) },
-                { l: "연금저축/기부금", v: -(pensionCredit + specDonCredit + genDonCredit + standardTaxCredit) },
+                { l: "근로소득세액공제", v: -standardTaxCredit },
+                { l: "기타 세액공제", v: -(totalCredits - standardTaxCredit) },
                 { l: "최종 결정세액", v: finalTax, b: true },
                 { l: "기납부세액", v: prepaidTax }
             ];
